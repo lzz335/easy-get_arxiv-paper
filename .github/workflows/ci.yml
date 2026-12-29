@@ -1,0 +1,34 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and smoke test the base wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel
+          python -c "from pathlib import Path; import subprocess, sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('dist').glob('*.whl')))])"
+          python -I -c "import easy_arxiv; import sys; assert not {'openpyxl','mcp','docx'} & sys.modules.keys()"
+          arxiv-search --help
+      - name: Check all optional features offline
+        run: |
+          python -m pip install ".[office,mcp,dev]"
+          python -m pip check
+          ruff check .
+          ruff format --check .
+          python -m pytest -q

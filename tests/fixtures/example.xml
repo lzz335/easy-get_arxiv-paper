@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <title>Test records</title>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v2</id>
+    <title>=title
+    示例</title>
+    <author><name>A</name></author><author><name>B</name></author>
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-02T00:00:00Z</updated>
+    <summary>One
+    two.</summary>
+    <category term="cs.AI"/><category term="cs.CL"/>
+    <arxiv:primary_category term="cs.CL"/>
+    <arxiv:comment>NAACL 2024</arxiv:comment>
+  </entry>
+  <entry>
+    <id>https://arxiv.org/abs/cond-mat/0207270v1</id>
+    <title>Another</title><published>2002-07-01T00:00:00Z</published>
+    <summary>Second record</summary>
+  </entry>
+</feed>
